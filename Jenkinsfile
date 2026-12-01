@@ -5,11 +5,11 @@ pipeline {
 
         stage('Clonage') {
             steps {
-                git {
-                    credentialsId: 'github-token', 
+                git(
+                    credentialsId: 'github-token',
                     url: 'https://github.com/abdellah-lasda/mon_projet_jenkins.git',
                     branch: 'main'
-                }
+                )
             }
         }
         stage('Setup') {
