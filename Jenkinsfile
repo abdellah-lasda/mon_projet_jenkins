@@ -15,9 +15,13 @@ pipeline {
         stage('Setup') {
             steps {
                 sh '''
-                python3 -m venv venv
-                venv/bin/pip install --upgrade pip
-                venv/bin/pip install -r requirements.txt
+                    echo "Verification du workspace :"
+                    pwd
+                    ls -la
+                    ls -la src/
+
+                    echo "Execution des tests :"
+                    PYTHONPATH="$WORKSPACE" venv/bin/pytest tests/ -v
                 '''
             }
         }
