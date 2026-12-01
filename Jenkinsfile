@@ -4,30 +4,29 @@ pipeline {
     stages {
 
         stage('Clonage') {
-            steps {
-                git(
-                    credentialsId: 'github-token',
-                    url: 'https://github.com/abdellah-lasda/mon_projet_jenkins.git',
-                    branch: 'main'
-                )
-            }
+        steps {
+            git(
+                credentialsId: 'github-token',
+                url: 'https://github.com/abdellah-lasda/mon_projet_jenkins.git',
+                branch: 'main'
+            )
         }
+    }
         stage('Setup') {
             steps {
                 sh '''
-                    echo "Verification du workspace :"
-                    pwd
-                    ls -la
-                    ls -la src/
-
-                    echo "Execution des tests :"
-                    PYTHONPATH="$WORKSPACE" venv/bin/pytest tests/ -v
+                python3 -m venv venv
+                venv/bin/pip install --upgrade pip
+                venv/bin/pip install -r requirements.txt
                 '''
             }
         }
         stage('Tests unitaires') {
             steps {
-                sh 'venv/bin/pytest tests/'
+                sh '''
+                    echo "Execution des tests unitaires..."
+                    PYTHONPATH="$WORKSPACE" venv/bin/pytest tests/ -v
+                '''
             }
         }
         stage('SAST - Bandit') {
