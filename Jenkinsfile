@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clonage') {
             steps {
-                git credentialsId: 'github-token', url: 'https://github.com/VOTRE_USER/mon_projet.git'
+                git credentialsId: 'github-token', url: 'https://github.com/abdellah-lasda/mon_projet_jenkins.git'
             }
         }
         stage('Setup') {
@@ -55,7 +55,7 @@ pipeline {
             }
         }
     }
-    
+
     post {
         success {
             echo "Pipeline DevSecOps réussi"
