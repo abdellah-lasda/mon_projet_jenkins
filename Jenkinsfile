@@ -36,7 +36,7 @@ pipeline {
         }
         stage('Secrets Scan - Gitleaks') {
             steps {
-                sh 'gitleaks detect -s . -v'
+                sh '/usr/local/bin/gitleaks detect -s . -v'
             }
         }
         stage('Docker Build + Scan') {
